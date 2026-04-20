@@ -26,13 +26,13 @@ export default function WelcomeDialog() {
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-xl shadow-2xl max-w-md w-full mx-4 p-8">
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-8 border border-gray-100">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 mb-3">
             HR Workflow Designer
           </h1>
-          <p className="text-gray-600">
+          <p className="text-gray-600 font-medium font-medium">
             Create and manage HR workflows with ease
           </p>
         </div>
@@ -50,7 +50,7 @@ export default function WelcomeDialog() {
                 if (errors.name) setErrors({ ...errors, name: undefined });
               }}
               placeholder="e.g., Employee Onboarding"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-300 focus:border-2 outline-none transition-all hover:border-gray-3002 outline-none transition-all hover:border-gray-300"
             />
             {errors.name && (
               <p className="flex items-center gap-1 text-red-600 text-sm mt-1">
@@ -69,13 +69,13 @@ export default function WelcomeDialog() {
               onChange={(e) => setWorkflowDescription(e.target.value)}
               placeholder="Describe what this workflow does..."
               rows={3}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none resize-none"
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-300 focus:border-2 outline-none resize-none transition-all hover:border-gray-300ne resize-none transition-all hover:border-gray-300"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all font-semibold shadow-md"
+            className="w-full px-6 py-3 bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 text-white rounded-lg hover:from-blue-700 hover:via-cyan-700 hover:to-teal-700 transition-all font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5tion-all font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
           >
             Create Workflow
           </button>

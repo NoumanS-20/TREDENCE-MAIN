@@ -61,12 +61,12 @@ export default function WorkflowToolbar({ onShowSettings }: WorkflowToolbarProps
   };
 
   return (
-    <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-4 shadow-lg">
+    <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 text-white px-6 py-5 shadow-2xl border-b border-blue-800/30">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">HR Workflow Designer</h1>
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent">HR Workflow Designer</h1>
           {workflow && (
-            <p className="text-blue-100 text-sm">
+            <p className="text-blue-200 text-sm mt-1 font-medium">
               {workflow.name} • Updated: {new Date(workflow.updatedAt).toLocaleString()}
             </p>
           )}
@@ -75,7 +75,7 @@ export default function WorkflowToolbar({ onShowSettings }: WorkflowToolbarProps
         <div className="flex items-center gap-2">
           <button
             onClick={handleNewWorkflow}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-500 hover:bg-blue-400 rounded-lg transition-colors font-semibold"
+            className="flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-all font-semibold border border-white/30 hover:border-white/50 shadow-lg hover:shadow-xl"
             title="Create new workflow"
           >
             <Plus size={18} />
@@ -85,7 +85,7 @@ export default function WorkflowToolbar({ onShowSettings }: WorkflowToolbarProps
           <button
             onClick={handleSave}
             disabled={!workflow}
-            className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-500 rounded-lg transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 rounded-lg transition-all font-semibold disabled:opacity-40 disabled:cursor-not-allowed shadow-lg hover:shadow-xl"
             title="Save workflow"
           >
             <Save size={18} />
@@ -95,14 +95,14 @@ export default function WorkflowToolbar({ onShowSettings }: WorkflowToolbarProps
           <button
             onClick={handleExport}
             disabled={!workflow}
-            className="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 rounded-lg transition-all font-semibold disabled:opacity-40 disabled:cursor-not-allowed shadow-lg hover:shadow-xl"
             title="Export workflow as JSON"
           >
             <Download size={18} />
             Export
           </button>
 
-          <label className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors font-semibold cursor-pointer">
+          <label className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 rounded-lg transition-all font-semibold cursor-pointer shadow-lg hover:shadow-xl">
             <Upload size={18} />
             Import
             <input
@@ -115,7 +115,7 @@ export default function WorkflowToolbar({ onShowSettings }: WorkflowToolbarProps
 
           <button
             onClick={onShowSettings}
-            className="flex items-center gap-2 px-4 py-2 bg-gray-600 hover:bg-gray-500 rounded-lg transition-colors font-semibold"
+            className="flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-all font-semibold border border-white/30 hover:border-white/50 shadow-lg hover:shadow-xl"
             title="Settings"
           >
             <Settings size={18} />

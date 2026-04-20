@@ -36,19 +36,21 @@ export default function WorkflowNode(props: NodeProps) {
 
   return (
     <div
-      className={`px-4 py-3 rounded-lg border-2 shadow-md transition-all ${getNodeColor()} ${
-        isNodeSelected ? 'ring-2 ring-offset-2 ring-blue-500' : ''
-      }`}
+      className={`px-4 py-3 rounded-lg border-2 shadow-lg transition-all hover:shadow-xl hover:scale-105 active:scale-95 backdrop-blur-sm ${
+        isNodeSelected ? 'ring-2 ring-offset-2 ring-blue-500 shadow-2xl scale-105' : ''
+      } ${getNodeColor()}`}
     >
       <Handle type="target" position={Position.Top} />
 
-      <div className="flex items-center gap-2">
-        <IconComponent size={18} />
-        <div className="font-semibold text-sm text-gray-800">{label}</div>
+      <div className="flex items-center gap-3">
+        <div className="p-2 rounded-md bg-white/50">
+          <IconComponent size={18} className="font-bold" />
+        </div>
+        <div className="font-semibold text-sm text-gray-900">{label}</div>
       </div>
 
       {description && (
-        <div className="text-xs text-gray-600 mt-1">{description}</div>
+        <div className="text-xs text-gray-700 mt-2 font-medium">{description}</div>
       )}
 
       <Handle type="source" position={Position.Bottom} />
